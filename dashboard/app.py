@@ -18,7 +18,6 @@ if str(ROOT) not in sys.path:
 import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
-import streamlit.components.v1 as components  # noqa: E402
 
 from dashboard.bands import BandPolicy, load_band_policy  # noqa: E402
 from dashboard.client import AegisClient, ApiError, base_url_from_env  # noqa: E402
@@ -270,8 +269,8 @@ if selected is not None:
         latest = fetch_engine_rul(base_url, selected)
         rul = float(latest["predicted_rul"])
         band = policy.band(rul)
-        components.html(engine_hero_html(f"Engine {selected}", rul, band, policy_text,
-                                         policy.urgent, policy.investigate), height=HERO_HEIGHT)
+        st.iframe(engine_hero_html(f"Engine {selected}", rul, band, policy_text,
+                                   policy.urgent, policy.investigate), height=HERO_HEIGHT)
         st.caption(f"Estimate from model {latest['model_id']} using {latest['cycles_used']} cycles of history "
                    f"(last cycle {latest['last_cycle']}).")
         html_block(warnings_html(latest.get("warnings") or []))

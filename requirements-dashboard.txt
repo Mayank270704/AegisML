@@ -1,5 +1,5 @@
 -r requirements.txt
-streamlit>=1.46  # theme font/headingFont from Google Fonts (.streamlit/config.toml)
+streamlit>=1.57,<1.58  # st.iframe for the hero; theme fonts in .streamlit/config.toml
 requests>=2.31
 pyyaml>=6.0
 pandas>=2.1
