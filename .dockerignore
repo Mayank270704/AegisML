@@ -1,0 +1,15 @@
+# Allow-list: the build context holds only what the two images copy.
+**
+!requirements.txt
+!requirements-api.txt
+!requirements-dashboard.txt
+!pyproject.toml
+!src
+!dashboard
+!artifacts/FD001_lightgbm_none_cv
+
+# Never ship caches
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache

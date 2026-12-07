@@ -1,0 +1,37 @@
+# AegisML inference API (FastAPI). The serving bundle is baked in; the raw NASA files are not:
+# mount them at /app/data/raw (read-only) to enable the demo-engine endpoints.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# LightGBM needs the OpenMP runtime.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt requirements-api.txt ./
+RUN pip install -r requirements-api.txt
+
+COPY pyproject.toml ./
+COPY src ./src
+RUN pip install --no-deps .
+
+COPY artifacts/FD001_lightgbm_none_cv ./artifacts/FD001_lightgbm_none_cv
+
+RUN useradd --create-home --uid 10001 aegis && mkdir -p /app/data/raw && chown -R aegis /app
+USER aegis
+
+ENV AEGISML_ARTIFACT=/app/artifacts/FD001_lightgbm_none_cv \
+    AEGISML_DATA_DIR=/app/data/raw
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"
+
+CMD ["uvicorn", "aegisml.serving.api:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "src"]

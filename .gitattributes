@@ -1,0 +1,4 @@
+# Normalise text line endings in the repository; never touch binary artifacts.
+* text=auto
+*.joblib binary
+*.png binary

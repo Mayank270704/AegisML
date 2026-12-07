@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-12-07T09:27:56+00:00",
+    "subset": "FD001",
+    "artifacts": [
+      "artifacts/FD001_ridge_none_cv",
+      "artifacts/FD001_lightgbm_none_cv",
+      "artifacts/FD001_random_forest_none_cv"
+    ],
+    "roles": {
+      "ridge_none": "headline (pre-registered rule)",
+      "lightgbm_none": "serving (post-hoc)"
+    },
+    "results": [
+      {
+        "artifact": "artifacts/FD001_ridge_none_cv",
+        "candidate": "ridge_none",
+        "role": "headline (pre-registered rule)",
+        "n": 100,
+        "mae": 22.90974867465476,
+        "rmse": 27.540952388833368,
+        "r2": 0.560763558242043,
+        "nasa_sum": 3689.640374152449,
+        "nasa_mean": 36.896403741524495
+      },
+      {
+        "artifact": "artifacts/FD001_lightgbm_none_cv",
+        "candidate": "lightgbm_none",
+        "role": "serving (post-hoc)",
+        "n": 100,
+        "mae": 17.52900177007069,
+        "rmse": 24.878506414069776,
+        "r2": 0.6415826178219183,
+        "nasa_sum": 8707.610455708758,
+        "nasa_mean": 87.07610455708759
+      },
+      {
+        "artifact": "artifacts/FD001_random_forest_none_cv",
+        "candidate": "random_forest_none",
+        "role": "",
+        "n": 100,
+        "mae": 18.0568882586296,
+        "rmse": 25.72665278433254,
+        "r2": 0.6167280589770036,
+        "nasa_sum": 15075.903945104978,
+        "nasa_mean": 150.75903945104977
+      }
+    ]
+  }
+]

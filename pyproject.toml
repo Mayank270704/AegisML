@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegisml"
+version = "0.1.0"
+description = "Predictive maintenance and RUL estimation on NASA C-MAPSS (research prototype)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+markers = [
+    "data: needs the raw NASA C-MAPSS files in data/raw; skipped when they are missing (e.g. in CI)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data", "artifacts", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

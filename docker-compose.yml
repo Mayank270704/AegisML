@@ -1,0 +1,28 @@
+# Local stack: API + dashboard. Ports are bound to 127.0.0.1 only.
+# The raw NASA C-MAPSS files are not in the images; ./data/raw is mounted read-only into the API.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: aegisml-api:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+    environment:
+      AEGISML_ARTIFACT: /app/artifacts/FD001_lightgbm_none_cv
+      AEGISML_DATA_DIR: /app/data/raw
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    image: aegisml-dashboard:local
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      AEGISML_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy

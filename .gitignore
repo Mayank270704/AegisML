@@ -1,0 +1,29 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.streamlit/secrets.toml
+
+# Data: raw NASA files and derived features are never committed (see data/README.md)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+RUL_FD00*.txt
+test_FD00*.txt
+train_FD00*.txt
+
+# Model artifacts: only the serving bundle is committed (about 2 MB)
+artifacts/*
+!artifacts/FD001_lightgbm_none_cv/
+
+# Experiment tracking
+mlruns/

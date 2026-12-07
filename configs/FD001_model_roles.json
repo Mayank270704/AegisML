@@ -1,0 +1,16 @@
+{
+  "subset": "FD001",
+  "decided_at": "2026-12-07T09:26:00+00:00",
+  "decided_before_test_evaluation": true,
+  "headline": {
+    "candidate": "ridge_none",
+    "artifact": "artifacts/FD001_ridge_none_cv",
+    "basis": "pre-registered selection rule in src/aegisml/selection.py, applied by scripts/cv_select.py"
+  },
+  "serving": {
+    "candidate": "lightgbm_none",
+    "artifact": "artifacts/FD001_lightgbm_none_cv",
+    "basis": "post-hoc, from the cross-validation RUL-band table only (true RUL 0-50); see docs/decisions.md"
+  },
+  "test_contenders": ["ridge_none", "lightgbm_none", "random_forest_none"]
+}

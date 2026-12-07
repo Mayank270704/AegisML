@@ -1,0 +1,14 @@
+# Dashboard review bands.
+#
+# PROTOTYPE POLICY: these thresholds are illustrative cut-offs on the model's
+# estimated remaining cycles. They are NOT validated maintenance thresholds and
+# must not be used to schedule or defer real maintenance.
+#
+# Band rule (inclusive upper edges):
+#   estimated remaining cycles <= urgent       -> "urgent review"
+#   urgent < estimated remaining cycles <= investigate -> "investigate"
+#   estimated remaining cycles > investigate   -> "monitor"
+review_bands:
+  urgent: 30
+  investigate: 75
+  label: "Prototype review policy, not validated maintenance thresholds"
