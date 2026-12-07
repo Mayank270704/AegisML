@@ -6,6 +6,7 @@
 !pyproject.toml
 !src
 !dashboard
+!.streamlit
 !artifacts/FD001_lightgbm_none_cv
 
 # Never ship caches

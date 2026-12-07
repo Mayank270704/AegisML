@@ -12,6 +12,7 @@ COPY requirements.txt requirements-dashboard.txt ./
 RUN pip install -r requirements-dashboard.txt
 
 COPY dashboard ./dashboard
+COPY .streamlit ./.streamlit
 
 RUN useradd --create-home --uid 10001 aegis && chown -R aegis /app
 USER aegis

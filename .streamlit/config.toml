@@ -1,0 +1,20 @@
+# AegisML dashboard theme ("titanium hangar"). Google Fonts via font / headingFont needs Streamlit 1.46+.
+[theme]
+base = "dark"
+primaryColor = "#6CC3E8"
+backgroundColor = "#12171C"
+secondaryBackgroundColor = "#1A2027"
+textColor = "#E4E8EC"
+borderColor = "#2E3842"
+showWidgetBorder = true
+baseRadius = "8px"
+baseFontSize = 16
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Saira Semi Condensed:https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600&display=swap, sans-serif"
+headingFontWeights = 600
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
